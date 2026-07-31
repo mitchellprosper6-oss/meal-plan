@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortnight Fuel — 2-Week Veggie Meal Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6EF; --card:#FFFFFF; --ink:#22301C; --muted:#6B7562;
+  --line:#DEE2D2; --green:#3A7D4E; --green-dark:#2C6140; --green-soft:#E4EFE2;
+  --carb:#E8A13B; --fat:#8A5A83; --prot:#3A7D4E;
+  --amber-soft:#FBF0DC; --plum-soft:#F0E6EF;
+  --radius:14px; --shadow:0 1px 2px rgba(34,48,28,.06),0 4px 14px rgba(34,48,28,.06);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Karla",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+button{font-family:var(--body);cursor:pointer}
+h1,h2,h3{font-family:var(--display);line-height:1.15}
+
+/* ---------- Header / nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(245,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo span{color:var(--green)}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab-btn{border:1px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:999px;transition:all .15s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{background:var(--ink);color:#fff}
+.tab-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.page-title{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.page-sub{color:var(--muted);max-width:62ch;margin-bottom:22px}
+
+/* ---------- Nutrient coverage strip ---------- */
+.coverage{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.coverage .pill{background:var(--green-soft);color:var(--green-dark);border:1px solid #CBDFC8;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.coverage .pill em{font-style:normal;font-weight:400;opacity:.8}
+
+/* ---------- Week toggle ---------- */
+.week-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;box-shadow:var(--shadow)}
+.week-toggle button{border:none;background:transparent;font-weight:700;padding:8px 20px;border-radius:999px;color:var(--muted)}
+.week-toggle button.active{background:var(--green);color:#fff}
+
+/* ---------- Plan timetable ---------- */
+.slot-headings{display:grid;grid-template-columns:90px repeat(5,1fr);gap:10px;margin-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.slot-headings div:first-child{visibility:hidden}
+.day-row{display:grid;grid-template-columns:90px repeat(5,1fr);gap:10px;margin-bottom:12px;align-items:stretch}
+.day-label{display:flex;flex-direction:column;justify-content:center;border-right:3px solid var(--green);padding-right:10px}
+.day-label b{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.day-label small{color:var(--muted);font-size:.75rem}
+.meal-chip{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:transform .12s,border-color .12s;min-height:86px}
+.meal-chip:hover{transform:translateY(-2px);border-color:var(--green)}
+.meal-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.meal-chip .name{font-weight:700;font-size:.88rem;line-height:1.25}
+.meal-chip .meta{font-size:.72rem;color:var(--muted)}
+.macro-pips{display:flex;gap:3px;height:5px;margin-top:auto;border-radius:3px;overflow:hidden}
+.macro-pips i{display:block;height:100%;border-radius:3px}
+.mp-c{background:var(--carb)} .mp-f{background:var(--fat)} .mp-p{background:var(--prot)}
+.legend{display:flex;gap:16px;margin:6px 0 18px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.plan-actions{margin-top:10px}
+.ghost-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.85rem}
+.ghost-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- Recipes ---------- */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.filter-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.recipe-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s;text-align:left;display:flex;flex-direction:column;gap:8px}
+.recipe-card:hover{transform:translateY(-2px);border-color:var(--green)}
+.recipe-card h3{font-size:1.02rem;font-weight:700}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.badge.type{background:var(--green-soft);color:var(--green-dark)}
+.badge.time{background:var(--amber-soft);color:#8A5F17}
+.badge.custom{background:var(--plum-soft);color:var(--fat)}
+.macros-line{font-size:.78rem;color:var(--muted)}
+.macros-line b{color:var(--ink)}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(34,48,28,.45);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:0}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--bg);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:24px;position:relative}
+@media(min-width:700px){.modal-backdrop{align-items:center;padding:24px}.modal{border-radius:20px}}
+.modal h2{font-size:1.4rem;margin-bottom:4px}
+.modal .close-x{position:sticky;float:right;top:0;border:none;background:#fff;border:1px solid var(--line);width:34px;height:34px;border-radius:50%;font-size:1rem;font-weight:700}
+.recipe-detail h4{font-family:var(--display);margin:16px 0 6px;font-size:1rem}
+.recipe-detail ul,.recipe-detail ol{padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.macro-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.macro-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.macro-card b{display:block;font-family:var(--display);font-size:1.1rem}
+.macro-card span{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.picker-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.picker-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.picker-item small{display:block;font-weight:400;color:var(--muted)}
+.picker-item:hover{border-color:var(--green)}
+.picker-item .kcal{font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+/* ---------- Add meal form ---------- */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);max-width:680px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--muted)}
+input,select,textarea{font-family:var(--body);font-size:.95rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+textarea{min-height:90px;resize:vertical}
+.ing-row{display:grid;grid-template-columns:2fr 70px 90px 1.4fr 34px;gap:8px;margin-bottom:8px;align-items:center}
+.ing-row button{border:none;background:transparent;color:var(--muted);font-size:1.1rem}
+.ing-row button:hover{color:#C0392B}
+.primary-btn{background:var(--green);color:#fff;border:none;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.95rem;margin-top:16px}
+.primary-btn:hover{background:var(--green-dark)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .25s;z-index:200}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- Shopping ---------- */
+.shop-note{background:var(--amber-soft);border:1px solid #EBD6AC;border-radius:var(--radius);padding:14px 18px;font-size:.9rem;margin-bottom:20px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.aisle{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.aisle h3{font-size:.95rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.aisle h3 span{font-size:.72rem;color:var(--muted);font-weight:400}
+.shop-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.shop-item:last-child{border-bottom:none}
+.shop-item input{width:17px;height:17px;accent-color:var(--green);margin-top:3px;flex:none}
+.shop-item .qty{margin-left:auto;color:var(--muted);font-size:.8rem;white-space:nowrap;padding-left:8px}
+.shop-item.done label{text-decoration:line-through;color:var(--muted)}
+.shop-item label{cursor:pointer}
+.progress-wrap{margin-bottom:18px;max-width:420px}
+.progress-bar{height:8px;background:#E7EADD;border-radius:99px;overflow:hidden}
+.progress-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.progress-label{font-size:.8rem;color:var(--muted);margin-top:5px}
+
+/* ---------- Responsive plan ---------- */
+@media(max-width:860px){
+  .slot-headings{display:none}
+  .day-row{grid-template-columns:1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .day-label{border-right:none;border-bottom:2px solid var(--green);padding:0 0 8px;flex-direction:row;gap:8px;align-items:baseline}
+  .meal-chip{min-height:0;box-shadow:none}
+  .meal-chip::before{content:attr(data-slotname);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .form-grid{grid-template-columns:1fr}
+  .ing-row{grid-template-columns:1.6fr 60px 80px 1.2fr 30px}
+  .macro-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Fortnight<span>Fuel</span></div>
+    <nav aria-label="Pages">
+      <button class="tab-btn active" data-page="plan">Meal plan</button>
+      <button class="tab-btn" data-page="recipes">Recipes</button>
+      <button class="tab-btn" data-page="add">Add meals</button>
+      <button class="tab-btn" data-page="shop">Weekly shopping</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= PLAN ================= -->
+<section id="page-plan" class="page active">
+  <h1 class="page-title">Your 2-week vegetarian timetable</h1>
+  <p class="page-sub">High-carb, high-protein and healthy-fat meals, all quick to make. Tap any meal to swap it for something else — the shopping list updates automatically.</p>
+
+  <div class="coverage" id="coverage"></div>
+
+  <div class="week-toggle" role="tablist" aria-label="Week">
+    <button class="active" data-week="0">Week 1</button>
+    <button data-week="1">Week 2</button>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--carb)"></i>Carbs</span>
+    <span><i style="background:var(--fat)"></i>Fat</span>
+    <span><i style="background:var(--prot)"></i>Protein</span>
+  </div>
+
+  <div class="slot-headings">
+    <div>Day</div><div>Breakfast</div><div>Snack</div><div>Lunch</div><div>Snack</div><div>Dinner</div>
+  </div>
+  <div id="plan-rows"></div>
+
+  <div class="plan-actions">
+    <button class="ghost-btn" id="reset-plan">Reset plan to default</button>
+  </div>
+</section>
+
+<!-- ================= RECIPES ================= -->
+<section id="page-recipes" class="page">
+  <h1 class="page-title">Recipes</h1>
+  <p class="page-sub">Every meal in the plan, with ingredients and a quick method. Tap a card for the full recipe.</p>
+  <div class="filter-row" id="filter-row">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+    <button class="filter-btn" data-filter="lunch">Lunch</button>
+    <button class="filter-btn" data-filter="dinner">Dinner</button>
+    <button class="filter-btn" data-filter="snack">Snacks</button>
+  </div>
+  <div class="recipe-grid" id="recipe-grid"></div>
+</section>
+
+<!-- ================= ADD MEAL ================= -->
+<section id="page-add" class="page">
+  <h1 class="page-title">Add a meal</h1>
+  <p class="page-sub">Add your own meals to the library. Once saved, they show up in Recipes and can be swapped into any matching slot on the plan — their ingredients are then pulled into the shopping list.</p>
+
+  <div class="form-card">
+    <div class="form-grid">
+      <label class="fld full">Meal name
+        <input id="am-name" type="text" placeholder="e.g. Spicy peanut noodles">
+      </label>
+      <label class="fld">Meal type
+        <select id="am-type">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack">Snack</option>
+        </select>
+      </label>
+      <label class="fld">Prep + cook time (mins)
+        <input id="am-time" type="number" min="1" value="15">
+      </label>
+      <label class="fld">Calories (kcal)
+        <input id="am-kcal" type="number" min="0" placeholder="e.g. 550">
+      </label>
+      <label class="fld">Carbs (g)
+        <input id="am-c" type="number" min="0" placeholder="60">
+      </label>
+      <label class="fld">Fat (g)
+        <input id="am-f" type="number" min="0" placeholder="20">
+      </label>
+      <label class="fld">Protein (g)
+        <input id="am-p" type="number" min="0" placeholder="25">
+      </label>
+    </div>
+
+    <h3 style="font-family:var(--display);margin:20px 0 10px;font-size:1rem">Ingredients</h3>
+    <div id="ing-rows"></div>
+    <button class="ghost-btn" id="add-ing-row" type="button">+ Add ingredient</button>
+
+    <label class="fld full" style="margin-top:18px">Method (one step per line)
+      <textarea id="am-method" placeholder="Boil the noodles.&#10;Whisk peanut butter, soy and lime.&#10;Toss together and top with peanuts."></textarea>
+    </label>
+
+    <button class="primary-btn" id="save-meal">Save meal</button>
+    <p class="hint">Saved meals are stored in this browser, so they'll still be here next time you open the app on this device.</p>
+  </div>
+</section>
+
+<!-- ================= SHOPPING ================= -->
+<section id="page-shop" class="page">
+  <h1 class="page-title">Weekly shopping</h1>
+  <p class="page-sub">One bulk shop at the start of each week, built automatically from whatever is on your plan. Tick things off as you go round the shop.</p>
+
+  <div class="week-toggle" role="tablist" aria-label="Shopping week">
+    <button class="active" data-shopweek="0">Week 1 shop</button>
+    <button data-shopweek="1">Week 2 shop</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><i id="shop-progress" style="width:0%"></i></div>
+    <div class="progress-label" id="shop-progress-label">0 of 0 items ticked</div>
+  </div>
+
+  <div class="shop-note"><b>Bulk-buy tip:</b> oats, rice, pasta, tinned beans, tinned tomatoes, lentils, nuts and nut butter are all cheapest in the biggest bags — buy once and they'll cover both weeks. Quantities below are roughly what the recipes use for one person.</div>
+
+  <div class="shop-grid" id="shop-grid"></div>
+</section>
+
+</main>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" id="modal-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   Storage — persists on GitHub Pages; falls back to memory
+   ========================================================= */
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : (mem[k] ?? null); }catch(e){ return mem[k] ?? null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* =========================================================
+   Meal library
+   c/f/p = grams. Ingredient: [name, qty, unit, category]
+   Units: g, ml, x (whole items), tbsp, tsp
+   ========================================================= */
+const CATS = ["Fruit & Veg","Dairy & Eggs","Grains & Bakery","Tins & Dry Goods","Frozen","Nuts, Seeds & Snacks","Sauces & Spices"];
+
+const BASE_MEALS = {
+/* ---------- Breakfasts ---------- */
+b1:{name:"Peanut Butter Banana Overnight Oats",type:"breakfast",time:5,kcal:560,c:72,f:20,p:22,
+ tags:["Fibre","Omega-3","B12"],
+ ing:[["Porridge oats",60,"g","Grains & Bakery"],["Semi-skimmed milk",250,"ml","Dairy & Eggs"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"],["Banana",1,"x","Fruit & Veg"],["Chia seeds",1,"tbsp","Nuts, Seeds & Snacks"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["The night before: mix oats, milk, chia and honey in a jar or tub.","Leave in the fridge overnight.","In the morning stir through peanut butter and top with sliced banana."]},
+b2:{name:"Greek Yogurt Granola Bowl",type:"breakfast",time:5,kcal:520,c:55,f:18,p:32,
+ tags:["B12","Calcium","Omega-3"],
+ ing:[["Greek yogurt",250,"g","Dairy & Eggs"],["Granola",50,"g","Grains & Bakery"],["Frozen mixed berries",100,"g","Frozen"],["Ground flaxseed",1,"tbsp","Nuts, Seeds & Snacks"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["Microwave the berries for 60–90 seconds until warm and saucy.","Spoon yogurt into a bowl, top with berries, granola and flaxseed.","Drizzle with honey."]},
+b3:{name:"Avocado & Egg Toast",type:"breakfast",time:10,kcal:540,c:42,f:30,p:24,
+ tags:["B12","Fibre"],
+ ing:[["Wholemeal bread",2,"x","Grains & Bakery"],["Eggs",2,"x","Dairy & Eggs"],["Avocado",1,"x","Fruit & Veg"],["Chilli flakes",1,"tsp","Sauces & Spices"]],
+ method:["Toast the bread.","Fry or scramble the eggs.","Mash avocado onto the toast, top with eggs, season with salt and chilli flakes."]},
+b4:{name:"Banana Oat Pancakes",type:"breakfast",time:15,kcal:530,c:68,f:16,p:24,
+ tags:["B12","Fibre"],
+ ing:[["Porridge oats",60,"g","Grains & Bakery"],["Banana",1,"x","Fruit & Veg"],["Eggs",2,"x","Dairy & Eggs"],["Baking powder",1,"tsp","Sauces & Spices"],["Maple syrup",1,"tbsp","Sauces & Spices"],["Greek yogurt",50,"g","Dairy & Eggs"]],
+ method:["Blitz oats, banana, eggs and baking powder into a batter (blender or fork-mash).","Fry small pancakes in a little oil, 2 mins each side.","Serve with yogurt and maple syrup."]},
+b5:{name:"Breakfast Burrito",type:"breakfast",time:10,kcal:590,c:58,f:24,p:29,
+ tags:["B12","Iron","Zinc"],
+ ing:[["Tortilla wraps",1,"x","Grains & Bakery"],["Eggs",2,"x","Dairy & Eggs"],["Black beans (tin)",120,"g","Tins & Dry Goods"],["Cheddar cheese",30,"g","Dairy & Eggs"],["Salsa",2,"tbsp","Sauces & Spices"]],
+ method:["Scramble the eggs; warm the beans in the same pan.","Pile eggs, beans, grated cheese and salsa into the wrap.","Fold, then toast seam-side down in the dry pan for 1 minute."]},
+b6:{name:"Berry Peanut Oat Smoothie",type:"breakfast",time:5,kcal:550,c:64,f:20,p:26,
+ tags:["Calcium","Fibre","B12"],
+ ing:[["Semi-skimmed milk",300,"ml","Dairy & Eggs"],["Porridge oats",40,"g","Grains & Bakery"],["Frozen mixed berries",120,"g","Frozen"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"],["Greek yogurt",100,"g","Dairy & Eggs"]],
+ method:["Put everything in a blender.","Blend until smooth — add a splash more milk if too thick.","Drink straight away or take it with you."]},
+
+/* ---------- Lunches ---------- */
+l1:{name:"Chickpea Smash Wrap",type:"lunch",time:10,kcal:560,c:66,f:20,p:22,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Chickpeas (tin)",200,"g","Tins & Dry Goods"],["Tortilla wraps",1,"x","Grains & Bakery"],["Mayonnaise",1,"tbsp","Sauces & Spices"],["Baby spinach",30,"g","Fruit & Veg"],["Red onion",0.25,"x","Fruit & Veg"],["Lemon",0.5,"x","Fruit & Veg"]],
+ method:["Drain chickpeas and mash roughly with mayo, lemon juice, salt and pepper.","Finely slice the red onion.","Load the wrap with spinach, chickpea smash and onion, then roll up."]},
+l2:{name:"Halloumi Couscous Bowl",type:"lunch",time:15,kcal:620,c:60,f:28,p:28,
+ tags:["Calcium","B12","Fibre"],
+ ing:[["Couscous",80,"g","Grains & Bakery"],["Halloumi",80,"g","Dairy & Eggs"],["Cherry tomatoes",100,"g","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"],["Olive oil",1,"tbsp","Sauces & Spices"],["Lemon",0.5,"x","Fruit & Veg"]],
+ method:["Cover couscous with boiling water, cover the bowl, leave 5 mins, then fluff.","Slice and fry halloumi 2 mins each side until golden.","Toss couscous with chopped tomatoes, cucumber, oil and lemon; top with halloumi."]},
+l3:{name:"Pesto White Bean Pasta",type:"lunch",time:15,kcal:640,c:78,f:24,p:26,
+ tags:["Iron","Fibre","Calcium"],
+ ing:[["Pasta",90,"g","Grains & Bakery"],["Green pesto",2,"tbsp","Sauces & Spices"],["Cannellini beans (tin)",150,"g","Tins & Dry Goods"],["Baby spinach",40,"g","Fruit & Veg"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
+ method:["Boil the pasta; drop the beans in for the last 2 minutes to warm.","Drain, keeping a splash of pasta water.","Stir through pesto, spinach and the splash of water; top with grated cheese."]},
+l4:{name:"Egg Fried Rice with Peas",type:"lunch",time:15,kcal:580,c:74,f:18,p:24,
+ tags:["B12","Fibre","Iodine"],
+ ing:[["Rice",80,"g","Grains & Bakery"],["Eggs",2,"x","Dairy & Eggs"],["Frozen peas",100,"g","Frozen"],["Spring onions",2,"x","Fruit & Veg"],["Soy sauce",1,"tbsp","Sauces & Spices"],["Sesame oil",1,"tsp","Sauces & Spices"]],
+ method:["Cook the rice (or use leftover cold rice — even better).","Scramble eggs in a hot pan, then add rice, peas and sliced spring onions.","Fry 3–4 mins, season with soy and sesame oil."]},
+l5:{name:"Loaded Hummus & Falafel Pitta",type:"lunch",time:10,kcal:600,c:70,f:24,p:20,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Pitta breads",2,"x","Grains & Bakery"],["Hummus",80,"g","Tins & Dry Goods"],["Falafel (chilled pack)",4,"x","Tins & Dry Goods"],["Tomato",1,"x","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"]],
+ method:["Warm the falafel per pack instructions (microwave or pan).","Toast and split the pittas.","Spread thickly with hummus, stuff with falafel, tomato and cucumber."]},
+l6:{name:"Quinoa, Feta & Chickpea Salad",type:"lunch",time:15,kcal:590,c:58,f:26,p:24,
+ tags:["Iron","Calcium","Fibre"],
+ ing:[["Quinoa",70,"g","Grains & Bakery"],["Feta",60,"g","Dairy & Eggs"],["Chickpeas (tin)",150,"g","Tins & Dry Goods"],["Cherry tomatoes",100,"g","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"],["Olive oil",1,"tbsp","Sauces & Spices"]],
+ method:["Simmer quinoa for 12 mins, drain and cool slightly.","Toss with drained chickpeas, chopped tomatoes and cucumber.","Crumble over feta, dress with olive oil, lemon or vinegar, salt and pepper."]},
+
+/* ---------- Dinners ---------- */
+d1:{name:"20-Minute Bean Chilli & Rice",type:"dinner",time:20,kcal:680,c:92,f:18,p:28,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Rice",80,"g","Grains & Bakery"],["Kidney beans (tin)",200,"g","Tins & Dry Goods"],["Black beans (tin)",120,"g","Tins & Dry Goods"],["Chopped tomatoes (tin)",1,"x","Tins & Dry Goods"],["Onion",1,"x","Fruit & Veg"],["Chilli/cumin spice mix",1,"tbsp","Sauces & Spices"],["Cheddar cheese",30,"g","Dairy & Eggs"]],
+ method:["Cook the rice.","Fry chopped onion 3 mins; add spices, both beans and the tomatoes.","Simmer 12 mins until thick; serve on rice topped with grated cheese."]},
+d2:{name:"Paneer Tikka Curry",type:"dinner",time:20,kcal:700,c:76,f:30,p:30,
+ tags:["Calcium","B12","Iodine"],
+ ing:[["Paneer",150,"g","Dairy & Eggs"],["Tikka curry paste",2,"tbsp","Sauces & Spices"],["Chopped tomatoes (tin)",1,"x","Tins & Dry Goods"],["Coconut milk (tin)",100,"ml","Tins & Dry Goods"],["Rice",80,"g","Grains & Bakery"],["Onion",1,"x","Fruit & Veg"]],
+ method:["Cook the rice.","Fry cubed paneer until golden; set aside. Fry onion 3 mins, add paste for 1 min.","Add tomatoes and coconut milk, simmer 8 mins, return paneer, serve with rice."]},
+d3:{name:"Peanut Tofu Noodle Stir-fry",type:"dinner",time:15,kcal:650,c:70,f:26,p:30,
+ tags:["Calcium","Iron","Zinc"],
+ ing:[["Firm tofu",150,"g","Tins & Dry Goods"],["Egg noodles",90,"g","Grains & Bakery"],["Frozen stir-fry veg mix",200,"g","Frozen"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"],["Soy sauce",2,"tbsp","Sauces & Spices"],["Garlic",2,"x","Fruit & Veg"]],
+ method:["Press tofu briefly, cube it, and fry in a hot pan until crisp.","Boil noodles; whisk peanut butter, soy, garlic and 3 tbsp hot water into a sauce.","Stir-fry the veg 3 mins, add noodles, tofu and sauce, toss for 1 min."]},
+d4:{name:"Red Lentil Bolognese",type:"dinner",time:25,kcal:660,c:90,f:16,p:30,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Red lentils",100,"g","Tins & Dry Goods"],["Spaghetti",90,"g","Grains & Bakery"],["Chopped tomatoes (tin)",1,"x","Tins & Dry Goods"],["Onion",1,"x","Fruit & Veg"],["Garlic",2,"x","Fruit & Veg"],["Mixed herbs",1,"tsp","Sauces & Spices"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
+ method:["Fry onion and garlic 3 mins; add lentils, tomatoes, herbs and a tin of water.","Simmer 18 mins until the lentils are soft, seasoning well.","Cook spaghetti, combine, and top with grated cheese."]},
+d5:{name:"Halloumi Burger & Sweet Potato Wedges",type:"dinner",time:25,kcal:720,c:78,f:32,p:26,
+ tags:["Calcium","B12","Fibre"],
+ ing:[["Halloumi",100,"g","Dairy & Eggs"],["Burger buns",1,"x","Grains & Bakery"],["Sweet potato",1,"x","Fruit & Veg"],["Lettuce",30,"g","Fruit & Veg"],["Mayonnaise",1,"tbsp","Sauces & Spices"],["Olive oil",1,"tbsp","Sauces & Spices"]],
+ method:["Cut sweet potato into wedges, toss in oil, roast or air-fry ~20 mins.","Fry thick halloumi slices 2 mins each side.","Build the burger with mayo and lettuce; serve with wedges."]},
+d6:{name:"Shakshuka with Crusty Bread",type:"dinner",time:20,kcal:600,c:56,f:28,p:27,
+ tags:["B12","Iron","Iodine"],
+ ing:[["Eggs",3,"x","Dairy & Eggs"],["Chopped tomatoes (tin)",1,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Onion",1,"x","Fruit & Veg"],["Crusty bread/baguette",0.5,"x","Grains & Bakery"],["Feta",30,"g","Dairy & Eggs"],["Smoked paprika",1,"tsp","Sauces & Spices"]],
+ method:["Fry sliced onion and pepper 5 mins; add paprika and tomatoes, simmer 5 mins.","Make wells and crack in the eggs; cover and cook 5–6 mins until just set.","Crumble over feta and scoop up with warm bread."]},
+d7:{name:"Black Bean Quesadillas",type:"dinner",time:15,kcal:640,c:70,f:26,p:28,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Tortilla wraps",2,"x","Grains & Bakery"],["Black beans (tin)",150,"g","Tins & Dry Goods"],["Cheddar cheese",60,"g","Dairy & Eggs"],["Sweetcorn (tin)",80,"g","Tins & Dry Goods"],["Salsa",2,"tbsp","Sauces & Spices"],["Avocado",0.5,"x","Fruit & Veg"]],
+ method:["Mash beans roughly with salsa; spread over one wrap with corn and cheese.","Top with the second wrap and toast in a dry pan 2–3 mins each side.","Cut into quarters and serve with sliced avocado."]},
+d8:{name:"Coconut Dahl & Naan",type:"dinner",time:25,kcal:690,c:88,f:24,p:26,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Red lentils",100,"g","Tins & Dry Goods"],["Coconut milk (tin)",200,"ml","Tins & Dry Goods"],["Curry powder",1,"tbsp","Sauces & Spices"],["Baby spinach",60,"g","Fruit & Veg"],["Naan breads",1,"x","Grains & Bakery"],["Onion",1,"x","Fruit & Veg"],["Garlic",2,"x","Fruit & Veg"]],
+ method:["Fry onion and garlic 3 mins; stir in curry powder.","Add lentils, coconut milk and 300ml water; simmer 18 mins, stirring now and then.","Wilt in the spinach, season, and serve with a warm naan."]},
+
+/* ---------- Snacks ---------- */
+s1:{name:"Greek Yogurt, Honey & Walnuts",type:"snack",time:2,kcal:280,c:22,f:14,p:16,
+ tags:["Omega-3","Calcium","B12"],
+ ing:[["Greek yogurt",150,"g","Dairy & Eggs"],["Walnuts",20,"g","Nuts, Seeds & Snacks"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["Spoon yogurt into a bowl, top with walnuts and honey."]},
+s2:{name:"Hummus & Pitta Strips",type:"snack",time:3,kcal:290,c:38,f:11,p:10,
+ tags:["Iron","Fibre"],
+ ing:[["Pitta breads",1,"x","Grains & Bakery"],["Hummus",60,"g","Tins & Dry Goods"]],
+ method:["Toast the pitta, cut into strips, dunk in hummus."]},
+s3:{name:"Trail Mix",type:"snack",time:1,kcal:300,c:24,f:19,p:9,
+ tags:["Zinc","Omega-3","Iron"],
+ ing:[["Mixed nuts",30,"g","Nuts, Seeds & Snacks"],["Raisins",20,"g","Nuts, Seeds & Snacks"],["Dark chocolate",10,"g","Nuts, Seeds & Snacks"]],
+ method:["Mix a handful of nuts and raisins with a few squares of chopped dark chocolate. Make a big jar of it on shopping day."]},
+s4:{name:"Peanut Butter Apple Slices",type:"snack",time:2,kcal:260,c:30,f:13,p:7,
+ tags:["Fibre"],
+ ing:[["Apple",1,"x","Fruit & Veg"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Slice the apple and spread or dip in peanut butter."]},
+s5:{name:"Two Boiled Eggs",type:"snack",time:10,kcal:160,c:1,f:11,p:13,
+ tags:["B12","Iodine"],
+ ing:[["Eggs",2,"x","Dairy & Eggs"]],
+ method:["Boil eggs 8 mins, cool in cold water, peel and season. Boil a batch at the start of the week to grab-and-go."]},
+s6:{name:"Cheese & Oatcakes",type:"snack",time:2,kcal:270,c:20,f:16,p:11,
+ tags:["Calcium","B12","Fibre"],
+ ing:[["Oatcakes",4,"x","Grains & Bakery"],["Cheddar cheese",40,"g","Dairy & Eggs"]],
+ method:["Slice cheese onto oatcakes. Done."]},
+s7:{name:"Cottage Cheese Rice Cakes",type:"snack",time:3,kcal:220,c:24,f:5,p:19,
+ tags:["Calcium","B12"],
+ ing:[["Rice cakes",3,"x","Grains & Bakery"],["Cottage cheese",100,"g","Dairy & Eggs"],["Cherry tomatoes",50,"g","Fruit & Veg"]],
+ method:["Top rice cakes with cottage cheese, halved tomatoes and black pepper."]},
+s8:{name:"Banana Peanut Shake",type:"snack",time:4,kcal:340,c:40,f:13,p:15,
+ tags:["Calcium","B12"],
+ ing:[["Semi-skimmed milk",250,"ml","Dairy & Eggs"],["Banana",1,"x","Fruit & Veg"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Blend everything until smooth."]},
+s9:{name:"Frozen Berries & Yogurt",type:"snack",time:2,kcal:180,c:22,f:4,p:12,
+ tags:["Calcium","Fibre"],
+ ing:[["Frozen mixed berries",120,"g","Frozen"],["Greek yogurt",100,"g","Dairy & Eggs"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["Let the frozen berries sit for a couple of minutes to soften slightly, or microwave 30 seconds.","Spoon yogurt into a bowl, top with the berries and a drizzle of honey."]},
+s10:{name:"Rice Cakes with Peanut Butter",type:"snack",time:2,kcal:210,c:26,f:9,p:6,
+ tags:["Fibre"],
+ ing:[["Rice cakes",3,"x","Grains & Bakery"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Spread peanut butter over the rice cakes and eat."]},
+s11:{name:"Fresh Fruit Bowl",type:"snack",time:2,kcal:150,c:38,f:1,p:2,
+ tags:["Fibre"],
+ ing:[["Apple",1,"x","Fruit & Veg"],["Orange",1,"x","Fruit & Veg"],["Grapes",80,"g","Fruit & Veg"]],
+ method:["Chop the apple and orange, mix with the grapes in a bowl."]}
+};
+
+/* Default 14-day plan: [breakfast, snack1, lunch, snack2, dinner] */
+const DEFAULT_PLAN = [
+ /* Week 1 */
+ ["b1","s5","l1","s3","d1"],
+ ["b2","s4","l4","s1","d3"],
+ ["b3","s8","l2","s2","d4"],
+ ["b1","s6","l3","s7","d6"],
+ ["b6","s3","l5","s1","d2"],
+ ["b4","s2","l6","s4","d7"],
+ ["b5","s7","l4","s6","d8"],
+ /* Week 2 */
+ ["b2","s5","l3","s3","d5"],
+ ["b1","s1","l1","s8","d4"],
+ ["b6","s4","l2","s2","d1"],
+ ["b3","s6","l6","s5","d3"],
+ ["b1","s7","l5","s1","d8"],
+ ["b4","s3","l4","s4","d2"],
+ ["b5","s2","l2","s6","d6"]
+];
+
+const DAY_NAMES = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const SLOT_NAMES = ["Breakfast","Snack","Lunch","Snack","Dinner"];
+const SLOT_TYPES = ["breakfast","snack","lunch","snack","dinner"];
+
+/* ---------- state ---------- */
+let customMeals = store.get("ff-custom") || {};
+let plan = store.get("ff-plan") || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+let curWeek = 0, curShopWeek = 0, curFilter = "all";
+let ticks = store.get("ff-ticks") || {0:{},1:{}};
+
+function allMeals(){ return {...BASE_MEALS, ...customMeals}; }
+function meal(id){ return allMeals()[id]; }
+
+/* =========================================================
+   Tabs
+   ========================================================= */
+document.querySelectorAll(".tab-btn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page-"+b.dataset.page).classList.add("active");
+    window.scrollTo({top:0});
+  });
+});
+
+/* =========================================================
+   Plan page
+   ========================================================= */
+function macroPips(m){
+  const tot = m.c+m.f+m.p || 1;
+  return `<div class="macro-pips" aria-hidden="true">
+    <i class="mp-c" style="width:${(m.c/tot*100).toFixed(0)}%"></i>
+    <i class="mp-f" style="width:${(m.f/tot*100).toFixed(0)}%"></i>
+    <i class="mp-p" style="width:${(m.p/tot*100).toFixed(0)}%"></i></div>`;
+}
+
+function renderPlan(){
+  const rows = document.getElementById("plan-rows");
+  rows.innerHTML = "";
+  for(let d=0; d<7; d++){
+    const dayIdx = curWeek*7 + d;
+    const row = document.createElement("div");
+    row.className = "day-row";
+    row.innerHTML = `<div class="day-label"><b>${DAY_NAMES[d]}</b><small>Day ${dayIdx+1}</small></div>`;
+    plan[dayIdx].forEach((mid, slot)=>{
+      const m = meal(mid);
+      const btn = document.createElement("button");
+      btn.className = "meal-chip";
+      btn.dataset.slotname = SLOT_NAMES[slot];
+      if(!m){ btn.innerHTML = `<span class="name">Pick a meal…</span>`; }
+      else{
+        btn.innerHTML = `<span class="name">${m.name}</span>
+          <span class="meta">${m.time} min · ${m.kcal} kcal</span>${macroPips(m)}`;
+      }
+      btn.addEventListener("click",()=>openPicker(dayIdx,slot));
+      row.appendChild(btn);
+    });
+    rows.appendChild(row);
+  }
+  renderCoverage();
+}
+
+function renderCoverage(){
+  const found = new Set();
+  plan.slice(curWeek*7, curWeek*7+7).flat().forEach(id=>{
+    const m = meal(id); if(m && m.tags) m.tags.forEach(t=>found.add(t));
+  });
+  const info = {
+    "B12":"eggs & dairy","Iron":"lentils, beans & greens","Omega-3":"chia, flax & walnuts",
+    "Calcium":"dairy & tofu","Zinc":"beans, nuts & seeds","Fibre":"wholegrains & veg","Iodine":"eggs & dairy"
+  };
+  document.getElementById("coverage").innerHTML =
+    `<div class="pill" style="background:var(--ink);color:#fff;border-color:var(--ink)">This week covers</div>` +
+    [...found].map(t=>`<div class="pill">${t} <em>· ${info[t]||""}</em></div>`).join("");
+}
+
+document.querySelectorAll("[data-week]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-week]").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    curWeek = +b.dataset.week;
+    renderPlan();
+  });
+});
+
+document.getElementById("reset-plan").addEventListener("click",()=>{
+  if(confirm("Reset both weeks back to the default plan?")){
+    plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
+    store.set("ff-plan", plan);
+    renderPlan(); renderShop();
+    toast("Plan reset");
+  }
+});
+
+/* ---------- swap picker ---------- */
+function openPicker(dayIdx, slot){
+  const type = SLOT_TYPES[slot];
+  const opts = Object.entries(allMeals()).filter(([id,m])=>m.type===type);
+  const box = document.getElementById("modal-content");
+  box.innerHTML = `<button class="close-x" aria-label="Close">✕</button>
+    <h2>Swap ${SLOT_NAMES[slot].toLowerCase()}</h2>
+    <p style="color:var(--muted);font-size:.9rem">${DAY_NAMES[dayIdx%7]}, Day ${dayIdx+1} — pick a replacement. Shopping list updates automatically.</p>
+    <div class="picker-list">` +
+    opts.map(([id,m])=>`<button class="picker-item" data-pick="${id}">
+        <span>${m.name}<small>${m.time} min · C ${m.c}g · F ${m.f}g · P ${m.p}g</small></span>
+        <span class="kcal">${m.kcal} kcal</span></button>`).join("") +
+    `</div>`;
+  openModal();
+  box.querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{
+    plan[dayIdx][slot] = b.dataset.pick;
+    store.set("ff-plan", plan);
+    closeModal(); renderPlan(); renderShop();
+    toast("Meal swapped");
+  }));
+  box.querySelector(".close-x").addEventListener("click", closeModal);
+}
+
+/* =========================================================
+   Recipes page
+   ========================================================= */
+function renderRecipes(){
+  const grid = document.getElementById("recipe-grid");
+  const entries = Object.entries(allMeals()).filter(([id,m])=>curFilter==="all"||m.type===curFilter);
+  grid.innerHTML = entries.map(([id,m])=>`
+    <button class="recipe-card" data-recipe="${id}">
+      <div class="badge-row">
+        <span class="badge type">${m.type}</span>
+        <span class="badge time">${m.time} min</span>
+        ${customMeals[id]?'<span class="badge custom">yours</span>':''}
+      </div>
+      <h3>${m.name}</h3>
+      <div class="macros-line"><b>${m.kcal}</b> kcal · C <b>${m.c}g</b> · F <b>${m.f}g</b> · P <b>${m.p}g</b></div>
+      ${macroPips(m)}
+    </button>`).join("");
+  grid.querySelectorAll("[data-recipe]").forEach(c=>c.addEventListener("click",()=>openRecipe(c.dataset.recipe)));
+}
+
+function openRecipe(id){
+  const m = meal(id);
+  const box = document.getElementById("modal-content");
+  box.innerHTML = `<button class="close-x" aria-label="Close">✕</button>
+    <div class="recipe-detail">
+      <div class="badge-row"><span class="badge type">${m.type}</span><span class="badge time">${m.time} min</span></div>
+      <h2 style="margin-top:8px">${m.name}</h2>
+      <div class="macro-cards">
+        <div class="macro-card"><b>${m.kcal}</b><span>kcal</span></div>
+        <div class="macro-card"><b style="color:var(--carb)">${m.c}g</b><span>carbs</span></div>
+        <div class="macro-card"><b style="color:var(--fat)">${m.f}g</b><span>fat</span></div>
+        <div class="macro-card"><b style="color:var(--prot)">${m.p}g</b><span>protein</span></div>
+      </div>
+      ${m.tags && m.tags.length ? `<h4>Good for</h4><div class="badge-row">${m.tags.map(t=>`<span class="badge type">${t}</span>`).join("")}</div>`:""}
+      <h4>Ingredients (1 serving)</h4>
+      <ul>${m.ing.map(i=>`<li>${fmtQty(i[1],i[2])} ${i[0]}</li>`).join("")}</ul>
+      <h4>Method</h4>
+      <ol>${m.method.map(s=>`<li>${s}</li>`).join("")}</ol>
+      ${customMeals[id]?`<button class="ghost-btn" style="margin-top:18px" id="del-meal">Delete this meal</button>`:""}
+    </div>`;
+  openModal();
+  box.querySelector(".close-x").addEventListener("click", closeModal);
+  const del = box.querySelector("#del-meal");
+  if(del) del.addEventListener("click",()=>{
+    if(!confirm("Delete this meal? Any plan slots using it will need a new pick.")) return;
+    delete customMeals[id];
+    store.set("ff-custom", customMeals);
+    plan = plan.map(day=>day.map(x=>x===id? defaultForSlot(x) : x));
+    /* replace removed meal with a sensible default of the same slot position */
+    for(let di=0; di<plan.length; di++){
+      for(let si=0; si<5; si++){
+        if(!meal(plan[di][si])) plan[di][si] = DEFAULT_PLAN[di][si];
+      }
+    }
+    store.set("ff-plan", plan);
+    closeModal(); renderRecipes(); renderPlan(); renderShop();
+    toast("Meal deleted");
+  });
+}
+function defaultForSlot(x){ return x; }
+
+document.querySelectorAll(".filter-btn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    curFilter = b.dataset.filter;
+    renderRecipes();
+  });
+});
+
+/* =========================================================
+   Add meal page
+   ========================================================= */
+function ingRowHTML(){
+  return `<div class="ing-row">
+    <input type="text" placeholder="Ingredient" class="ir-name" aria-label="Ingredient name">
+    <input type="number" placeholder="Qty" class="ir-qty" min="0" step="0.25" aria-label="Quantity">
+    <select class="ir-unit" aria-label="Unit"><option>g</option><option>ml</option><option value="x">whole</option><option>tbsp</option><option>tsp</option></select>
+    <select class="ir-cat" aria-label="Shop category">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+    <button type="button" class="ir-del" aria-label="Remove ingredient">✕</button>
+  </div>`;
+}
+const ingRows = document.getElementById("ing-rows");
+function addIngRow(){ ingRows.insertAdjacentHTML("beforeend", ingRowHTML());
+  ingRows.lastElementChild.querySelector(".ir-del").addEventListener("click",e=>e.target.closest(".ing-row").remove());
+}
+addIngRow(); addIngRow(); addIngRow();
+document.getElementById("add-ing-row").addEventListener("click", addIngRow);
+
+document.getElementById("save-meal").addEventListener("click",()=>{
+  const name = document.getElementById("am-name").value.trim();
+  if(!name){ toast("Give the meal a name"); return; }
+  const ing = [...ingRows.querySelectorAll(".ing-row")].map(r=>{
+    const n = r.querySelector(".ir-name").value.trim();
+    const q = parseFloat(r.querySelector(".ir-qty").value)||1;
+    const u = r.querySelector(".ir-unit").value;
+    const c = r.querySelector(".ir-cat").value;
+    return n? [n,q,u==="whole"?"x":u,c] : null;
+  }).filter(Boolean);
+  if(!ing.length){ toast("Add at least one ingredient"); return; }
+  const method = document.getElementById("am-method").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  const id = "u"+Date.now();
+  customMeals[id] = {
+    name, type: document.getElementById("am-type").value,
+    time:+document.getElementById("am-time").value||15,
+    kcal:+document.getElementById("am-kcal").value||0,
+    c:+document.getElementById("am-c").value||0,
+    f:+document.getElementById("am-f").value||0,
+    p:+document.getElementById("am-p").value||0,
+    tags:[], ing, method: method.length? method : ["No method written yet."]
+  };
+  store.set("ff-custom", customMeals);
+  document.getElementById("am-name").value = "";
+  document.getElementById("am-method").value = "";
+  ingRows.innerHTML = ""; addIngRow(); addIngRow(); addIngRow();
+  renderRecipes();
+  toast("Saved! Find it in Recipes, or tap a plan slot to use it.");
+});
+
+/* =========================================================
+   Shopping page
+   ========================================================= */
+function fmtQty(q,u){
+  if(u==="x") return q===1? "1" : (Number.isInteger(q)? q : q.toFixed(2).replace(/\.?0+$/,""));
+  return `${Number.isInteger(q)?q:+q.toFixed(2)}${u==="tbsp"||u==="tsp"?" "+u:u}`;
+}
+
+function buildList(week){
+  const agg = {}; // key = name|unit
+  plan.slice(week*7, week*7+7).flat().forEach(id=>{
+    const m = meal(id); if(!m) return;
+    m.ing.forEach(([n,q,u,c])=>{
+      const key = n+"|"+u;
+      if(!agg[key]) agg[key] = {n, u, c, q:0, uses:0};
+      agg[key].q += q; agg[key].uses++;
+    });
+  });
+  const byCat = {};
+  Object.values(agg).forEach(item=>{
+    (byCat[item.c] = byCat[item.c]||[]).push(item);
+  });
+  Object.values(byCat).forEach(list=>list.sort((a,b)=>a.n.localeCompare(b.n)));
+  return byCat;
+}
+
+function shopQtyLabel(item){
+  const q = item.q;
+  if(item.u==="x"){
+    const r = Math.ceil(q);
+    return r + (r===1?"":"") + (item.uses>1?` (used ${item.uses}×)`:"");
+  }
+  if(item.u==="tbsp"||item.u==="tsp") return `${+q.toFixed(1)} ${item.u}`;
+  return `${Math.ceil(q)}${item.u}`;
+}
+
+function renderShop(){
+  const byCat = buildList(curShopWeek);
+  const grid = document.getElementById("shop-grid");
+  const t = ticks[curShopWeek] || {};
+  grid.innerHTML = CATS.filter(c=>byCat[c]).map(c=>`
+    <div class="aisle"><h3>${c} <span>${byCat[c].length} items</span></h3>
+      ${byCat[c].map(item=>{
+        const key = item.n+"|"+item.u;
+        const done = t[key];
+        return `<div class="shop-item ${done?"done":""}">
+          <input type="checkbox" id="ck-${cssId(key)}" data-key="${key}" ${done?"checked":""}>
+          <label for="ck-${cssId(key)}">${item.n}</label>
+          <span class="qty">${shopQtyLabel(item)}</span></div>`;
+      }).join("")}
+    </div>`).join("");
+  grid.querySelectorAll("input[type=checkbox]").forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      ticks[curShopWeek][cb.dataset.key] = cb.checked;
+      if(!cb.checked) delete ticks[curShopWeek][cb.dataset.key];
+      store.set("ff-ticks", ticks);
+      cb.closest(".shop-item").classList.toggle("done", cb.checked);
+      updateProgress();
+    });
+  });
+  updateProgress();
+}
+function cssId(s){ return s.replace(/[^a-z0-9]/gi,"_"); }
+
+function updateProgress(){
+  const boxes = document.querySelectorAll("#shop-grid input[type=checkbox]");
+  const done = [...boxes].filter(b=>b.checked).length;
+  const pct = boxes.length? Math.round(done/boxes.length*100) : 0;
+  document.getElementById("shop-progress").style.width = pct+"%";
+  document.getElementById("shop-progress-label").textContent = `${done} of ${boxes.length} items ticked`;
+}
+
+document.querySelectorAll("[data-shopweek]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-shopweek]").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    curShopWeek = +b.dataset.shopweek;
+    renderShop();
+  });
+});
+
+/* =========================================================
+   Modal + toast helpers
+   ========================================================= */
+const backdrop = document.getElementById("modal-backdrop");
+function openModal(){ backdrop.classList.add("open"); document.body.style.overflow="hidden"; }
+function closeModal(){ backdrop.classList.remove("open"); document.body.style.overflow=""; }
+backdrop.addEventListener("click",e=>{ if(e.target===backdrop) closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ---------- init ---------- */
+renderPlan(); renderRecipes(); renderShop();
+</script>
+</body>
+</html>
