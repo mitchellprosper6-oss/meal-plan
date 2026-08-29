@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fortnight Fuel — 2-Week Veggie Meal Plan</title>
+<title>Fortnight Fuel — 5-Week Vegetarian Meal Rotation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,8 +48,9 @@ main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
 .coverage .pill em{font-style:normal;font-weight:400;opacity:.8}
 
 /* ---------- Week toggle ---------- */
-.week-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;box-shadow:var(--shadow)}
-.week-toggle button{border:none;background:transparent;font-weight:700;padding:8px 20px;border-radius:999px;color:var(--muted)}
+.week-toggle{display:inline-flex;max-width:100%;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;box-shadow:var(--shadow);scrollbar-width:none}
+.week-toggle::-webkit-scrollbar{display:none}
+.week-toggle button{border:none;background:transparent;font-weight:700;padding:8px 20px;border-radius:999px;color:var(--muted);white-space:nowrap}
 .week-toggle button.active{background:var(--green);color:#fff}
 
 /* ---------- Plan timetable ---------- */
@@ -174,14 +175,17 @@ textarea{min-height:90px;resize:vertical}
 
 <!-- ================= PLAN ================= -->
 <section id="page-plan" class="page active">
-  <h1 class="page-title">Your 2-week vegetarian timetable</h1>
-  <p class="page-sub">High-carb, high-protein and healthy-fat meals, all quick to make. Tap any meal to swap it for something else — the shopping list updates automatically.</p>
+  <h1 class="page-title">Your 5-week vegetarian rotation</h1>
+  <p class="page-sub">Weeks 1–2 keep your standard plan; Weeks 3–5 add varied vegetarian meals and snacks to rotate in. Use vegetarian-labelled cheese, pesto, stock and seasonings. Tap any meal to swap it — the shopping list updates automatically.</p>
 
   <div class="coverage" id="coverage"></div>
 
   <div class="week-toggle" role="tablist" aria-label="Week">
     <button class="active" data-week="0">Week 1</button>
     <button data-week="1">Week 2</button>
+    <button data-week="2">Week 3</button>
+    <button data-week="3">Week 4</button>
+    <button data-week="4">Week 5</button>
   </div>
 
   <div class="legend">
@@ -203,7 +207,7 @@ textarea{min-height:90px;resize:vertical}
 <!-- ================= RECIPES ================= -->
 <section id="page-recipes" class="page">
   <h1 class="page-title">Recipes</h1>
-  <p class="page-sub">Every meal in the plan, with ingredients and a quick method. Tap a card for the full recipe.</p>
+  <p class="page-sub">Every meal in the rotation, with ingredients, a quick method and estimated per-serving macros. Tap a card for the full recipe.</p>
   <div class="filter-row" id="filter-row">
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="breakfast">Breakfast</button>
@@ -270,6 +274,9 @@ textarea{min-height:90px;resize:vertical}
   <div class="week-toggle" role="tablist" aria-label="Shopping week">
     <button class="active" data-shopweek="0">Week 1 shop</button>
     <button data-shopweek="1">Week 2 shop</button>
+    <button data-shopweek="2">Week 3 shop</button>
+    <button data-shopweek="3">Week 4 shop</button>
+    <button data-shopweek="4">Week 5 shop</button>
   </div>
 
   <div class="progress-wrap">
@@ -277,7 +284,7 @@ textarea{min-height:90px;resize:vertical}
     <div class="progress-label" id="shop-progress-label">0 of 0 items ticked</div>
   </div>
 
-  <div class="shop-note"><b>Bulk-buy tip:</b> oats, rice, pasta, tinned beans, tinned tomatoes, lentils, nuts and nut butter are all cheapest in the biggest bags — buy once and they'll cover both weeks. Quantities below are roughly what the recipes use for one person.</div>
+  <div class="shop-note"><b>Bulk-buy tip:</b> rice, pasta, beans, tomatoes, lentils, soya chunks, nuts and nut butter are useful staples across the whole rotation. Quantities below are rough one-person recipe estimates for the selected week.</div>
 
   <div class="shop-grid" id="shop-grid"></div>
 </section>
@@ -322,10 +329,10 @@ b3:{name:"Avocado & Egg Toast",type:"breakfast",time:10,kcal:540,c:42,f:30,p:24,
  tags:["B12","Fibre"],
  ing:[["Wholemeal bread",2,"x","Grains & Bakery"],["Eggs",2,"x","Dairy & Eggs"],["Avocado",1,"x","Fruit & Veg"],["Chilli flakes",1,"tsp","Sauces & Spices"]],
  method:["Toast the bread.","Fry or scramble the eggs.","Mash avocado onto the toast, top with eggs, season with salt and chilli flakes."]},
-b4:{name:"Banana Oat Pancakes",type:"breakfast",time:15,kcal:530,c:68,f:16,p:24,
- tags:["B12","Fibre"],
- ing:[["Porridge oats",60,"g","Grains & Bakery"],["Banana",1,"x","Fruit & Veg"],["Eggs",2,"x","Dairy & Eggs"],["Baking powder",1,"tsp","Sauces & Spices"],["Maple syrup",1,"tbsp","Sauces & Spices"],["Greek yogurt",50,"g","Dairy & Eggs"]],
- method:["Blitz oats, banana, eggs and baking powder into a batter (blender or fork-mash).","Fry small pancakes in a little oil, 2 mins each side.","Serve with yogurt and maple syrup."]},
+b4:{name:"Whey & Flour Pancakes",type:"breakfast",time:15,kcal:560,c:70,f:14,p:35,
+ tags:["B12","Calcium"],
+ ing:[["Plain flour",70,"g","Grains & Bakery"],["Whey protein",25,"g","Dairy & Eggs"],["Eggs",1,"x","Dairy & Eggs"],["Semi-skimmed milk",120,"ml","Dairy & Eggs"],["Baking powder",1,"tsp","Sauces & Spices"],["Frozen mixed berries",100,"g","Frozen"],["Maple syrup",1,"tbsp","Sauces & Spices"]],
+ method:["Whisk flour, whey and baking powder, then beat in the egg and enough milk for a thick pourable batter.","Fry small pancakes in a lightly oiled pan for about 2 minutes per side.","Warm the berries until saucy and spoon them over the pancakes with maple syrup."]},
 b5:{name:"Breakfast Burrito",type:"breakfast",time:10,kcal:590,c:58,f:24,p:29,
  tags:["B12","Iron","Zinc"],
  ing:[["Tortilla wraps",1,"x","Grains & Bakery"],["Eggs",2,"x","Dairy & Eggs"],["Black beans (tin)",120,"g","Tins & Dry Goods"],["Cheddar cheese",30,"g","Dairy & Eggs"],["Salsa",2,"tbsp","Sauces & Spices"]],
@@ -334,6 +341,26 @@ b6:{name:"Berry Peanut Oat Smoothie",type:"breakfast",time:5,kcal:550,c:64,f:20,
  tags:["Calcium","Fibre","B12"],
  ing:[["Semi-skimmed milk",300,"ml","Dairy & Eggs"],["Porridge oats",40,"g","Grains & Bakery"],["Frozen mixed berries",120,"g","Frozen"],["Peanut butter",1,"tbsp","Nuts, Seeds & Snacks"],["Greek yogurt",100,"g","Dairy & Eggs"]],
  method:["Put everything in a blender.","Blend until smooth — add a splash more milk if too thick.","Drink straight away or take it with you."]},
+b7:{name:"Frozen Berry, Walnut & Flax Smoothie",type:"breakfast",time:5,kcal:510,c:56,f:19,p:29,
+ tags:["Antioxidants","Omega-3","Vitamin C","Calcium"],
+ ing:[["Frozen mixed berries",150,"g","Frozen"],["Banana",1,"x","Fruit & Veg"],["Baby spinach",40,"g","Fruit & Veg"],["Greek yogurt",180,"g","Dairy & Eggs"],["Semi-skimmed milk",150,"ml","Dairy & Eggs"],["Walnuts",15,"g","Nuts, Seeds & Snacks"],["Ground flaxseed",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Blend everything until completely smooth.","Add a splash of water if needed, keeping the walnuts and flax in for healthy fats and texture."]},
+b8:{name:"Mango, Kiwi & Spinach Whey Smoothie",type:"breakfast",time:5,kcal:470,c:61,f:9,p:32,
+ tags:["Vitamin C","Folate","Calcium","Fibre"],
+ ing:[["Frozen mango",150,"g","Frozen"],["Kiwi",1,"x","Fruit & Veg"],["Baby spinach",50,"g","Fruit & Veg"],["Whey protein",25,"g","Dairy & Eggs"],["Semi-skimmed milk",250,"ml","Dairy & Eggs"],["Chia seeds",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Peel the kiwi.","Blend every ingredient until smooth, adding cold water if the smoothie is too thick."]},
+b9:{name:"Plantain & Egg Breakfast Hash",type:"breakfast",time:20,kcal:580,c:66,f:24,p:25,
+ tags:["B12","Iron","Fibre"],
+ ing:[["Ripe plantain",1,"x","Fruit & Veg"],["Eggs",2,"x","Dairy & Eggs"],["Black beans (tin)",100,"g","Tins & Dry Goods"],["Red pepper",0.5,"x","Fruit & Veg"],["Spring onions",2,"x","Fruit & Veg"],["Smoked paprika",1,"tsp","Sauces & Spices"]],
+ method:["Cube the plantain and pan-fry until golden.","Add pepper, beans and paprika; cook for 4 minutes.","Make two gaps, add the eggs and cover until set; finish with spring onion."]},
+b10:{name:"Sweet Potato, Black Bean & Egg Bowl",type:"breakfast",time:20,kcal:570,c:62,f:20,p:28,
+ tags:["Iron","Fibre","Vitamin C","B12"],
+ ing:[["Sweet potato",1,"x","Fruit & Veg"],["Black beans (tin)",120,"g","Tins & Dry Goods"],["Eggs",2,"x","Dairy & Eggs"],["Avocado",0.5,"x","Fruit & Veg"],["Salsa",2,"tbsp","Sauces & Spices"]],
+ method:["Cube and microwave or air-fry the sweet potato until tender.","Warm the beans and fry or poach the eggs.","Build the bowl with avocado and salsa."]},
+b11:{name:"Cottage Cheese Berry Toast",type:"breakfast",time:5,kcal:490,c:52,f:15,p:34,
+ tags:["Calcium","B12","Antioxidants","Fibre"],
+ ing:[["Wholemeal bread",2,"x","Grains & Bakery"],["Cottage cheese",180,"g","Dairy & Eggs"],["Frozen mixed berries",120,"g","Frozen"],["Pumpkin seeds",1,"tbsp","Nuts, Seeds & Snacks"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["Toast the bread and warm the berries for 60 seconds.","Top with cottage cheese, berries, pumpkin seeds and honey."]},
 
 /* ---------- Lunches ---------- */
 l1:{name:"Chickpea Smash Wrap",type:"lunch",time:10,kcal:560,c:66,f:20,p:22,
@@ -346,7 +373,7 @@ l2:{name:"Halloumi Couscous Bowl",type:"lunch",time:15,kcal:620,c:60,f:28,p:28,
  method:["Cover couscous with boiling water, cover the bowl, leave 5 mins, then fluff.","Slice and fry halloumi 2 mins each side until golden.","Toss couscous with chopped tomatoes, cucumber, oil and lemon; top with halloumi."]},
 l3:{name:"Pesto White Bean Pasta",type:"lunch",time:15,kcal:640,c:78,f:24,p:26,
  tags:["Iron","Fibre","Calcium"],
- ing:[["Pasta",90,"g","Grains & Bakery"],["Green pesto",2,"tbsp","Sauces & Spices"],["Cannellini beans (tin)",150,"g","Tins & Dry Goods"],["Baby spinach",40,"g","Fruit & Veg"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
+ ing:[["Pasta",90,"g","Grains & Bakery"],["Green pesto (vegetarian)",2,"tbsp","Sauces & Spices"],["Cannellini beans (tin)",150,"g","Tins & Dry Goods"],["Baby spinach",40,"g","Fruit & Veg"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
  method:["Boil the pasta; drop the beans in for the last 2 minutes to warm.","Drain, keeping a splash of pasta water.","Stir through pesto, spinach and the splash of water; top with grated cheese."]},
 l4:{name:"Egg Fried Rice with Peas",type:"lunch",time:15,kcal:580,c:74,f:18,p:24,
  tags:["B12","Fibre","Iodine"],
@@ -360,6 +387,30 @@ l6:{name:"Quinoa, Feta & Chickpea Salad",type:"lunch",time:15,kcal:590,c:58,f:26
  tags:["Iron","Calcium","Fibre"],
  ing:[["Quinoa",70,"g","Grains & Bakery"],["Feta",60,"g","Dairy & Eggs"],["Chickpeas (tin)",150,"g","Tins & Dry Goods"],["Cherry tomatoes",100,"g","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"],["Olive oil",1,"tbsp","Sauces & Spices"]],
  method:["Simmer quinoa for 12 mins, drain and cool slightly.","Toss with drained chickpeas, chopped tomatoes and cucumber.","Crumble over feta, dress with olive oil, lemon or vinegar, salt and pepper."]},
+l7:{name:"M&S-Inspired Nutty Wholefood Grain Salad",type:"lunch",time:18,kcal:610,c:67,f:25,p:28,
+ tags:["Fibre","Iron","Zinc","Folate"],
+ ing:[["Quinoa",40,"g","Grains & Bakery"],["Spelt grains",40,"g","Grains & Bakery"],["Frozen edamame",80,"g","Frozen"],["Black beans (tin)",100,"g","Tins & Dry Goods"],["Broccoli",100,"g","Fruit & Veg"],["Carrot",1,"x","Fruit & Veg"],["Green beans",80,"g","Fruit & Veg"],["Mixed nuts",25,"g","Nuts, Seeds & Snacks"],["Tahini",1,"tbsp","Sauces & Spices"],["Soy sauce",1,"tbsp","Sauces & Spices"],["Ginger",1,"tsp","Sauces & Spices"]],
+ method:["Cook the quinoa and spelt; steam the broccoli, carrot, green beans and edamame until just tender.","Toss the grains, vegetables and black beans together.","Whisk tahini, soy, ginger and water into a dressing; spoon over and finish with chopped nuts."]},
+l8:{name:"M&S-Inspired Beetroot, Feta & Wholegrain Salad",type:"lunch",time:18,kcal:570,c:62,f:23,p:25,
+ tags:["Fibre","Iron","Calcium","Folate"],
+ ing:[["Quinoa",30,"g","Grains & Bakery"],["Spelt grains",25,"g","Grains & Bakery"],["Wild rice",25,"g","Grains & Bakery"],["Cooked beetroot",150,"g","Fruit & Veg"],["Carrot",1,"x","Fruit & Veg"],["Baby spinach",50,"g","Fruit & Veg"],["Feta",60,"g","Dairy & Eggs"],["Greek yogurt",50,"g","Dairy & Eggs"],["Fresh mint",10,"g","Fruit & Veg"]],
+ method:["Cook and cool the quinoa, spelt and wild rice.","Toss with chopped beetroot, grated carrot, spinach and feta.","Blend or mash a little beetroot with yogurt, mint and vinegar for the dip, then spoon alongside."]},
+l9:{name:"Soya Chunk Pesto Pasta Bowl",type:"lunch",time:20,kcal:650,c:82,f:19,p:38,
+ tags:["Iron","Fibre","Calcium"],
+ ing:[["Pasta",90,"g","Grains & Bakery"],["Dried soya chunks",45,"g","Tins & Dry Goods"],["Green pesto (vegetarian)",2,"tbsp","Sauces & Spices"],["Baby spinach",50,"g","Fruit & Veg"],["Cherry tomatoes",100,"g","Fruit & Veg"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
+ method:["Rehydrate the soya chunks in hot vegetable stock, drain and squeeze dry.","Cook the pasta and pan-fry the chunks until browned.","Toss with pesto, spinach and tomatoes, then finish with vegetarian hard cheese."]},
+l10:{name:"Edamame Broccoli Noodle Stir-fry",type:"lunch",time:15,kcal:590,c:76,f:17,p:30,
+ tags:["Folate","Fibre","Iron","Vitamin C"],
+ ing:[["Egg noodles",85,"g","Grains & Bakery"],["Frozen edamame",120,"g","Frozen"],["Broccoli",150,"g","Fruit & Veg"],["Red pepper",1,"x","Fruit & Veg"],["Soy sauce",2,"tbsp","Sauces & Spices"],["Sesame oil",1,"tsp","Sauces & Spices"],["Ginger",1,"tsp","Sauces & Spices"]],
+ method:["Boil the noodles and edamame.","Stir-fry broccoli and pepper with ginger for 4 minutes.","Add noodles, edamame, soy and sesame oil; toss over high heat."]},
+l11:{name:"Plantain & Black-Eyed Pea Grain Bowl",type:"lunch",time:20,kcal:630,c:96,f:15,p:23,
+ tags:["Iron","Fibre","Folate"],
+ ing:[["Ripe plantain",1,"x","Fruit & Veg"],["Black-eyed peas (tin)",160,"g","Tins & Dry Goods"],["Brown rice",60,"g","Grains & Bakery"],["Baby spinach",50,"g","Fruit & Veg"],["Tomato",1,"x","Fruit & Veg"],["Lime",0.5,"x","Fruit & Veg"],["Chilli flakes",1,"tsp","Sauces & Spices"]],
+ method:["Cook the rice and pan-fry or air-fry sliced plantain.","Warm the black-eyed peas with tomato, spinach and chilli.","Serve over rice with plantain and lime."]},
+l12:{name:"Suya-Spiced Tofu Couscous Bowl",type:"lunch",time:18,kcal:610,c:67,f:24,p:32,
+ tags:["Calcium","Iron","Fibre"],
+ ing:[["Firm tofu",180,"g","Tins & Dry Goods"],["Couscous",75,"g","Grains & Bakery"],["Peanut powder",1,"tbsp","Nuts, Seeds & Snacks"],["Smoked paprika",1,"tsp","Sauces & Spices"],["Cayenne pepper",0.5,"tsp","Sauces & Spices"],["Tomato",1,"x","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"],["Red onion",0.25,"x","Fruit & Veg"]],
+ method:["Mix peanut powder, paprika, cayenne and salt; coat the tofu and pan-fry until crisp.","Cover couscous with boiling water for 5 minutes and fluff.","Serve with chopped tomato, cucumber and onion."]},
 
 /* ---------- Dinners ---------- */
 d1:{name:"20-Minute Bean Chilli & Rice",type:"dinner",time:20,kcal:680,c:92,f:18,p:28,
@@ -394,6 +445,50 @@ d8:{name:"Coconut Dahl & Naan",type:"dinner",time:25,kcal:690,c:88,f:24,p:26,
  tags:["Iron","Fibre","Zinc"],
  ing:[["Red lentils",100,"g","Tins & Dry Goods"],["Coconut milk (tin)",200,"ml","Tins & Dry Goods"],["Curry powder",1,"tbsp","Sauces & Spices"],["Baby spinach",60,"g","Fruit & Veg"],["Naan breads",1,"x","Grains & Bakery"],["Onion",1,"x","Fruit & Veg"],["Garlic",2,"x","Fruit & Veg"]],
  method:["Fry onion and garlic 3 mins; stir in curry powder.","Add lentils, coconut milk and 300ml water; simmer 18 mins, stirring now and then.","Wilt in the spinach, season, and serve with a warm naan."]},
+d9:{name:"Plantain & Black-Eyed Pea Jollof Rice",type:"dinner",time:30,kcal:710,c:112,f:16,p:24,
+ tags:["Iron","Fibre","Folate","Vitamin C"],
+ ing:[["Rice",85,"g","Grains & Bakery"],["Ripe plantain",1,"x","Fruit & Veg"],["Black-eyed peas (tin)",160,"g","Tins & Dry Goods"],["Chopped tomatoes (tin)",0.5,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Onion",1,"x","Fruit & Veg"],["Tomato puree",1,"tbsp","Sauces & Spices"],["Jollof seasoning (vegetarian)",1,"tbsp","Sauces & Spices"]],
+ method:["Blend or finely chop pepper, onion and tomatoes; fry with puree and seasoning until reduced.","Stir in rice and stock, cover and cook until the grains are tender; fold through the peas.","Air-fry or pan-fry sliced plantain and serve on top."]},
+d10:{name:"Sweet Potato & Spinach Jollof Rice",type:"dinner",time:30,kcal:680,c:105,f:15,p:22,
+ tags:["Fibre","Iron","Folate","Vitamin C"],
+ ing:[["Rice",80,"g","Grains & Bakery"],["Sweet potato",1,"x","Fruit & Veg"],["Chickpeas (tin)",140,"g","Tins & Dry Goods"],["Chopped tomatoes (tin)",0.5,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Baby spinach",60,"g","Fruit & Veg"],["Jollof seasoning (vegetarian)",1,"tbsp","Sauces & Spices"]],
+ method:["Start a thick tomato, pepper and jollof-seasoning base.","Add rice, cubed sweet potato and stock; cover and cook gently until tender.","Fold in chickpeas and spinach for the last 3 minutes."]},
+d11:{name:"Jollof Spaghetti with Soya Chunks",type:"dinner",time:25,kcal:700,c:96,f:16,p:38,
+ tags:["Iron","Fibre","Vitamin C"],
+ ing:[["Spaghetti",100,"g","Grains & Bakery"],["Dried soya chunks",50,"g","Tins & Dry Goods"],["Chopped tomatoes (tin)",0.5,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Onion",1,"x","Fruit & Veg"],["Tomato puree",1,"tbsp","Sauces & Spices"],["Jollof seasoning (vegetarian)",1,"tbsp","Sauces & Spices"]],
+ method:["Rehydrate the soya chunks in hot stock, squeeze dry and brown in a pan.","Cook down onion, pepper, tomatoes, puree and jollof seasoning until rich.","Toss through cooked spaghetti with a splash of pasta water and the soya chunks."]},
+d12:{name:"Flourless Protein Mac & Cheese with Soya Chunks",type:"dinner",time:25,kcal:720,c:83,f:24,p:48,
+ tags:["Calcium","B12","Iron"],
+ ing:[["Macaroni",100,"g","Grains & Bakery"],["Dried soya chunks",45,"g","Tins & Dry Goods"],["Cottage cheese",180,"g","Dairy & Eggs"],["Cheddar cheese",50,"g","Dairy & Eggs"],["Semi-skimmed milk",100,"ml","Dairy & Eggs"],["Broccoli",120,"g","Fruit & Veg"],["Mustard",1,"tsp","Sauces & Spices"]],
+ method:["Rehydrate and brown the soya chunks; boil macaroni, adding broccoli for the last 3 minutes.","Blend cottage cheese, milk, mustard and half the cheddar into a smooth sauce — no flour needed.","Warm the sauce gently, fold through macaroni, broccoli and chunks, then top with the remaining cheese."]},
+d13:{name:"Soya Chunk Arrabbiata Pasta",type:"dinner",time:25,kcal:680,c:94,f:15,p:39,
+ tags:["Iron","Fibre","Vitamin C"],
+ ing:[["Pasta",100,"g","Grains & Bakery"],["Dried soya chunks",50,"g","Tins & Dry Goods"],["Chopped tomatoes (tin)",1,"x","Tins & Dry Goods"],["Onion",1,"x","Fruit & Veg"],["Garlic",2,"x","Fruit & Veg"],["Baby spinach",60,"g","Fruit & Veg"],["Chilli flakes",1,"tsp","Sauces & Spices"],["Hard Italian cheese (vegetarian)",15,"g","Dairy & Eggs"]],
+ method:["Rehydrate and brown the soya chunks.","Cook onion, garlic, chilli and tomatoes into a thick sauce; wilt in spinach.","Toss with cooked pasta and chunks, then finish with vegetarian hard cheese."]},
+d14:{name:"Tempeh Cashew Rainbow Stir-fry",type:"dinner",time:18,kcal:670,c:72,f:28,p:35,
+ tags:["Iron","Zinc","Fibre","Vitamin C"],
+ ing:[["Tempeh",180,"g","Tins & Dry Goods"],["Rice",75,"g","Grains & Bakery"],["Frozen stir-fry veg mix",250,"g","Frozen"],["Cashews",20,"g","Nuts, Seeds & Snacks"],["Soy sauce",2,"tbsp","Sauces & Spices"],["Ginger",1,"tsp","Sauces & Spices"],["Sesame oil",1,"tsp","Sauces & Spices"]],
+ method:["Cook the rice.","Brown sliced tempeh, then stir-fry the vegetables with ginger.","Add soy and sesame oil, toss with cashews and serve over rice."]},
+d15:{name:"Vegetable Ramen with Crispy Soya Chunks",type:"dinner",time:25,kcal:650,c:82,f:18,p:38,
+ tags:["Iron","Fibre","Folate"],
+ ing:[["Ramen noodles",90,"g","Grains & Bakery"],["Dried soya chunks",50,"g","Tins & Dry Goods"],["Mushrooms",120,"g","Fruit & Veg"],["Pak choi",1,"x","Fruit & Veg"],["Frozen sweetcorn",80,"g","Frozen"],["Miso paste",1,"tbsp","Sauces & Spices"],["Soy sauce",1,"tbsp","Sauces & Spices"],["Eggs",1,"x","Dairy & Eggs"]],
+ method:["Rehydrate the soya chunks, squeeze dry, season and pan-fry until crisp; keep them at the side so they stay crunchy.","Simmer mushrooms, pak choi and corn in miso broth; add noodles until tender.","Serve with the crispy chunks and a halved boiled egg."]},
+d16:{name:"Nigerian Fried Rice with Tofu & Egg",type:"dinner",time:25,kcal:690,c:87,f:23,p:35,
+ tags:["B12","Iron","Fibre","Vitamin C"],
+ ing:[["Rice",90,"g","Grains & Bakery"],["Firm tofu",150,"g","Tins & Dry Goods"],["Eggs",1,"x","Dairy & Eggs"],["Frozen peas",80,"g","Frozen"],["Carrot",1,"x","Fruit & Veg"],["Green beans",100,"g","Fruit & Veg"],["Spring onions",2,"x","Fruit & Veg"],["Curry powder",1,"tsp","Sauces & Spices"]],
+ method:["Cook and cool the rice if possible.","Brown tofu, scramble in the egg, then add vegetables and curry powder.","Add rice and fry over high heat until hot and separate; finish with spring onion."]},
+d17:{name:"Yam & Egg Pepper Sauce",type:"dinner",time:30,kcal:660,c:87,f:22,p:28,
+ tags:["B12","Iron","Vitamin C","Fibre"],
+ ing:[["Yam",350,"g","Fruit & Veg"],["Eggs",3,"x","Dairy & Eggs"],["Chopped tomatoes (tin)",0.5,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Onion",1,"x","Fruit & Veg"],["Baby spinach",50,"g","Fruit & Veg"],["Chilli flakes",1,"tsp","Sauces & Spices"]],
+ method:["Peel, cube and boil the yam until tender.","Cook onion, pepper, tomatoes and chilli until thick.","Stir in spinach, then pour in beaten eggs and fold gently until just set; serve with yam."]},
+d18:{name:"Akara, Plantain & Crunchy Salad Plate",type:"dinner",time:30,kcal:680,c:88,f:25,p:27,
+ tags:["Iron","Fibre","Folate","Vitamin C"],
+ ing:[["Black-eyed peas (tin)",240,"g","Tins & Dry Goods"],["Ripe plantain",1,"x","Fruit & Veg"],["Onion",0.5,"x","Fruit & Veg"],["Red pepper",0.5,"x","Fruit & Veg"],["Cabbage",100,"g","Fruit & Veg"],["Carrot",1,"x","Fruit & Veg"],["Greek yogurt",50,"g","Dairy & Eggs"]],
+ method:["Blend drained peas with onion, pepper and seasoning; spoon small patties into a lightly oiled pan and cook until crisp on both sides.","Air-fry or pan-fry plantain slices.","Shred cabbage and carrot, dress with seasoned yogurt and serve alongside."]},
+d19:{name:"Moi Moi, Jollof Rice & Greens",type:"dinner",time:40,kcal:700,c:101,f:20,p:30,
+ tags:["Iron","Fibre","Folate","Vitamin C"],
+ ing:[["Black-eyed peas (tin)",240,"g","Tins & Dry Goods"],["Eggs",1,"x","Dairy & Eggs"],["Rice",70,"g","Grains & Bakery"],["Chopped tomatoes (tin)",0.5,"x","Tins & Dry Goods"],["Red pepper",1,"x","Fruit & Veg"],["Onion",1,"x","Fruit & Veg"],["Baby spinach",80,"g","Fruit & Veg"],["Jollof seasoning (vegetarian)",1,"tbsp","Sauces & Spices"]],
+ method:["Blend drained peas with half the pepper and onion, season, fold in chopped boiled egg and steam in a covered heatproof bowl until firm.","Cook a small batch of jollof rice with the remaining pepper, onion and tomatoes.","Wilt the spinach and serve everything as a plate rather than a soup or swallow meal."]},
 
 /* ---------- Snacks ---------- */
 s1:{name:"Greek Yogurt, Honey & Walnuts",type:"snack",time:2,kcal:280,c:22,f:14,p:16,
@@ -439,10 +534,54 @@ s10:{name:"Rice Cakes with Peanut Butter",type:"snack",time:2,kcal:210,c:26,f:9,
 s11:{name:"Fresh Fruit Bowl",type:"snack",time:2,kcal:150,c:38,f:1,p:2,
  tags:["Fibre"],
  ing:[["Apple",1,"x","Fruit & Veg"],["Orange",1,"x","Fruit & Veg"],["Grapes",80,"g","Fruit & Veg"]],
- method:["Chop the apple and orange, mix with the grapes in a bowl."]}
+ method:["Chop the apple and orange, mix with the grapes in a bowl."]},
+s12:{name:"Blueberry, Cacao & Kefir Smoothie",type:"snack",time:4,kcal:280,c:35,f:8,p:18,
+ tags:["Antioxidants","Calcium","Fibre"],
+ ing:[["Frozen blueberries",120,"g","Frozen"],["Kefir",200,"ml","Dairy & Eggs"],["Cacao powder",1,"tsp","Sauces & Spices"],["Ground flaxseed",1,"tbsp","Nuts, Seeds & Snacks"],["Honey",1,"tsp","Sauces & Spices"]],
+ method:["Blend everything until smooth and drink cold."]},
+s13:{name:"Kiwi, Orange & Strawberry Seed Pot",type:"snack",time:4,kcal:230,c:39,f:8,p:7,
+ tags:["Vitamin C","Antioxidants","Zinc","Fibre"],
+ ing:[["Kiwi",1,"x","Fruit & Veg"],["Orange",1,"x","Fruit & Veg"],["Strawberries",100,"g","Fruit & Veg"],["Pumpkin seeds",20,"g","Nuts, Seeds & Snacks"]],
+ method:["Chop the fruit and top with pumpkin seeds."]},
+s14:{name:"Papaya, Lime & Yogurt Bowl",type:"snack",time:3,kcal:240,c:35,f:5,p:17,
+ tags:["Vitamin C","Calcium","Folate"],
+ ing:[["Papaya",200,"g","Fruit & Veg"],["Greek yogurt",150,"g","Dairy & Eggs"],["Lime",0.5,"x","Fruit & Veg"],["Chia seeds",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Cube the papaya, squeeze over lime and serve with yogurt and chia."]},
+s15:{name:"Sea-Salt Edamame",type:"snack",time:5,kcal:210,c:16,f:9,p:20,
+ tags:["Iron","Folate","Fibre"],
+ ing:[["Frozen edamame",180,"g","Frozen"],["Sea salt",0.25,"tsp","Sauces & Spices"],["Chilli flakes",0.25,"tsp","Sauces & Spices"]],
+ method:["Microwave or boil the edamame until hot, drain and season with salt and chilli."]},
+s16:{name:"Smoky Roasted Chickpeas",type:"snack",time:20,kcal:250,c:35,f:8,p:12,
+ tags:["Iron","Fibre","Zinc"],
+ ing:[["Chickpeas (tin)",180,"g","Tins & Dry Goods"],["Olive oil",1,"tsp","Sauces & Spices"],["Smoked paprika",1,"tsp","Sauces & Spices"]],
+ method:["Dry the chickpeas well, toss with oil and paprika, then air-fry or roast until crisp."]},
+s17:{name:"Pear, Cottage Cheese & Walnuts",type:"snack",time:3,kcal:290,c:31,f:12,p:20,
+ tags:["Calcium","B12","Omega-3","Fibre"],
+ ing:[["Pear",1,"x","Fruit & Veg"],["Cottage cheese",150,"g","Dairy & Eggs"],["Walnuts",15,"g","Nuts, Seeds & Snacks"]],
+ method:["Slice the pear and serve with cottage cheese and chopped walnuts."]},
+s18:{name:"Frozen Cherry Almond Smoothie",type:"snack",time:4,kcal:300,c:38,f:11,p:18,
+ tags:["Antioxidants","Calcium","Fibre"],
+ ing:[["Frozen cherries",140,"g","Frozen"],["Semi-skimmed milk",200,"ml","Dairy & Eggs"],["Greek yogurt",100,"g","Dairy & Eggs"],["Almond butter",1,"tbsp","Nuts, Seeds & Snacks"]],
+ method:["Blend until smooth, adding cold water if needed."]},
+s19:{name:"Carrot, Cucumber & Hummus Box",type:"snack",time:4,kcal:220,c:27,f:11,p:8,
+ tags:["Fibre","Iron","Vitamin C"],
+ ing:[["Carrot",1,"x","Fruit & Veg"],["Cucumber",0.25,"x","Fruit & Veg"],["Hummus",70,"g","Tins & Dry Goods"]],
+ method:["Cut the vegetables into batons and pack with hummus for dipping."]},
+s20:{name:"Banana Whey Focus Shake",type:"snack",time:4,kcal:320,c:39,f:6,p:29,
+ tags:["Calcium","B12"],
+ ing:[["Banana",1,"x","Fruit & Veg"],["Whey protein",25,"g","Dairy & Eggs"],["Semi-skimmed milk",250,"ml","Dairy & Eggs"],["Cinnamon",0.5,"tsp","Sauces & Spices"]],
+ method:["Blend everything until smooth."]},
+s21:{name:"Avocado Cacao Yogurt Pot",type:"snack",time:5,kcal:300,c:28,f:17,p:15,
+ tags:["Folate","Calcium","Fibre"],
+ ing:[["Avocado",0.5,"x","Fruit & Veg"],["Greek yogurt",150,"g","Dairy & Eggs"],["Cacao powder",1,"tbsp","Sauces & Spices"],["Honey",1,"tsp","Sauces & Spices"],["Frozen raspberries",60,"g","Frozen"]],
+ method:["Mash or blend avocado, yogurt, cacao and honey until smooth; top with thawed raspberries."]},
+s22:{name:"Watermelon, Berry & Mint Cup",type:"snack",time:4,kcal:170,c:38,f:2,p:5,
+ tags:["Vitamin C","Antioxidants","Fibre"],
+ ing:[["Watermelon",250,"g","Fruit & Veg"],["Frozen mixed berries",80,"g","Frozen"],["Greek yogurt",50,"g","Dairy & Eggs"],["Fresh mint",5,"g","Fruit & Veg"]],
+ method:["Cube the watermelon, add slightly thawed berries and mint, then spoon over yogurt."]}
 };
 
-/* Default 14-day plan: [breakfast, snack1, lunch, snack2, dinner] */
+/* Default 35-day rotation: [breakfast, snack1, lunch, snack2, dinner] */
 const DEFAULT_PLAN = [
  /* Week 1 */
  ["b1","s5","l1","s3","d1"],
@@ -459,7 +598,31 @@ const DEFAULT_PLAN = [
  ["b3","s6","l6","s5","d3"],
  ["b1","s7","l5","s1","d8"],
  ["b4","s3","l4","s4","d2"],
- ["b5","s2","l2","s6","d6"]
+ ["b5","s2","l2","s6","d6"],
+ /* Week 3 — nutrient-dense bowls, jollof and new snacks */
+ ["b7","s13","l7","s15","d9"],
+ ["b8","s17","l8","s16","d11"],
+ ["b9","s12","l9","s14","d12"],
+ ["b10","s18","l10","s19","d14"],
+ ["b11","s20","l11","s21","d15"],
+ ["b4","s15","l12","s13","d16"],
+ ["b5","s14","l7","s22","d7"],
+ /* Week 4 — sweet potato, pasta substitutes and Nigerian plates */
+ ["b8","s16","l8","s17","d10"],
+ ["b7","s19","l9","s12","d13"],
+ ["b10","s13","l10","s20","d17"],
+ ["b9","s18","l11","s15","d18"],
+ ["b11","s21","l12","s14","d19"],
+ ["b4","s22","l7","s16","d3"],
+ ["b5","s17","l8","s19","d12"],
+ /* Week 5 — alternate mix */
+ ["b7","s15","l9","s13","d11"],
+ ["b8","s12","l10","s17","d14"],
+ ["b9","s20","l11","s18","d9"],
+ ["b10","s14","l12","s16","d15"],
+ ["b11","s19","l7","s21","d16"],
+ ["b4","s13","l8","s22","d10"],
+ ["b5","s17","l9","s15","d19"]
 ];
 
 const DAY_NAMES = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -468,9 +631,16 @@ const SLOT_TYPES = ["breakfast","snack","lunch","snack","dinner"];
 
 /* ---------- state ---------- */
 let customMeals = store.get("ff-custom") || {};
-let plan = store.get("ff-plan") || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+const savedPlan = store.get("ff-plan");
+/* Preserve every valid saved day, then append new rotation weeks for existing users. */
+let plan = DEFAULT_PLAN.map((fallback,i)=>
+  Array.isArray(savedPlan) && Array.isArray(savedPlan[i]) && savedPlan[i].length===5
+    ? savedPlan[i].slice(0,5) : fallback.slice()
+);
 let curWeek = 0, curShopWeek = 0, curFilter = "all";
-let ticks = store.get("ff-ticks") || {0:{},1:{}};
+let ticks = store.get("ff-ticks") || {};
+for(let w=0; w<5; w++) if(!ticks[w]) ticks[w] = {};
+if(!Array.isArray(savedPlan) || savedPlan.length!==DEFAULT_PLAN.length) store.set("ff-plan", plan);
 
 function allMeals(){ return {...BASE_MEALS, ...customMeals}; }
 function meal(id){ return allMeals()[id]; }
@@ -532,7 +702,8 @@ function renderCoverage(){
   });
   const info = {
     "B12":"eggs & dairy","Iron":"lentils, beans & greens","Omega-3":"chia, flax & walnuts",
-    "Calcium":"dairy & tofu","Zinc":"beans, nuts & seeds","Fibre":"wholegrains & veg","Iodine":"eggs & dairy"
+    "Calcium":"dairy & tofu","Zinc":"beans, nuts & seeds","Fibre":"wholegrains & veg","Iodine":"eggs & dairy",
+    "Vitamin C":"berries, kiwi & peppers","Folate":"beans, greens & avocado","Antioxidants":"berries, cacao & colourful fruit"
   };
   document.getElementById("coverage").innerHTML =
     `<div class="pill" style="background:var(--ink);color:#fff;border-color:var(--ink)">This week covers</div>` +
@@ -549,7 +720,7 @@ document.querySelectorAll("[data-week]").forEach(b=>{
 });
 
 document.getElementById("reset-plan").addEventListener("click",()=>{
-  if(confirm("Reset both weeks back to the default plan?")){
+  if(confirm("Reset all five weeks back to the default rotation?")){
     plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
     store.set("ff-plan", plan);
     renderPlan(); renderShop();
